@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!--
+  =====================================================
+   PROJET   : Magnong Store — Application Web
+   FICHIER  : contact.html
+   RÔLE     : Page de contact — permet aux visiteurs
+               d'envoyer un message, de trouver nos
+               agences et nos coordonnées
+
+   ÉTUDIANTE : MAKAMTE Divine
+   FILIÈRE   : BTS Génie Logiciel — 1ère année
+   ANNÉE     : 2025 – 2026
+
+   NOTE :
+   J'ai créé cette page en réutilisant la même charte
+   graphique que les autres pages du site (couleurs,
+   polices, dégradés). C'est important pour que le
+   site soit cohérent visuellement — principe appris
+   en cours de conception d'interfaces.
+  =====================================================
+  -->
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Magnong Store – Contact</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+
+    /* =====================================================
+       VARIABLES CSS — même palette que toutes les pages
+    ===================================================== */
+    :root {
+      --couleur-jaune:        #F5C400;
+      --couleur-jaune-fonce:  #D4A900;
+      --couleur-jaune-fondu:  rgba(245,196,0,0.10);
+
+      --couleur-bleu:         #1A6EFF;
+      --couleur-bleu-fonce:   #1258CC;
+      --couleur-bleu-fondu:   rgba(26,110,255,0.10);
+
+      --couleur-orange:       #FF6B1A;
+      --couleur-orange-fondu: rgba(255,107,26,0.10);
+
+      --couleur-fond:         #0B0C0F;
+      --couleur-surface:      #13151A;
+      --couleur-carte:        #1A1C23;
+      --couleur-bordure:      #252830;
+      --couleur-bordure-2:    #2E3140;
+
+      --couleur-texte:        #FFFFFF;
+      --couleur-texte-doux:   #B0B5C3;
+      --couleur-texte-muted:  #606575;
+
+      --couleur-succes:       #00C896;
+      --couleur-erreur:       #FF4058;
+
+      --degrade-jaune: linear-gradient(135deg, #F5C400, #D4A900);
+      --degrade-bleu:  linear-gradient(135deg, #1A6EFF, #0A4FCC);
+      --degrade-fond:  linear-gradient(135deg, #0B0C0F 0%, #111420 60%, #0d1128 100%);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--degrade-fond);
+      color: var(--couleur-texte);
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+    }
+
+    /* =====================================================
+       EN-TÊTE — identique aux autres pages
+    ===================================================== */
+    .entete {
+      background: rgba(11,12,15,0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--couleur-bordure-2);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 60px; height: 72px; flex-shrink: 0;
+    }
+
+    .zone-logo {
+      display: flex; align-items: center; gap: 14px;
+      text-decoration: none;
+    }
+    .emplacement-logo {
+      width: 48px; height: 48px;
+      border: 2px dashed var(--couleur-jaune); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--couleur-jaune);
+      font-size: 9px; font-weight: 700; text-align: center; line-height: 1.3;
+    }
+    .nom-marque {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; font-size: 26px;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--couleur-texte);
+    }
+    .nom-marque span { color: var(--couleur-jaune); }
+
+    /* Navigation de l'entête */
+    .navigation-entete {
+      display: flex; align-items: center; gap: 4px;
+    }
+    .lien-nav {
+      color: var(--couleur-texte-doux); text-decoration: none;
+      font-size: 13px; font-weight: 500;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: 8px 16px; border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .lien-nav:hover { color: var(--couleur-texte); background: var(--couleur-carte); }
+    .lien-nav.actif { color: var(--couleur-jaune); }
+
+    .bouton-connexion-entete {
+      background: var(--degrade-jaune); color: var(--couleur-fond);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; font-size: 14px;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 10px 24px; border: none; border-radius: 8px;
+      cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.2s;
+    }
+    .bouton-connexion-entete:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(245,196,0,0.35);
+    }
+
+    /* =====================================================
+       BANNIÈRE HÉRO DE LA PAGE CONTACT
+       Titre + sous-titre de la page
+    ===================================================== */
+    .banniere-contact {
+      background: linear-gradient(135deg, #0B0C0F 0%, #0d1128 100%);
+      border-bottom: 1px solid var(--couleur-bordure);
+      padding: 60px 60px 50px;
+      position: relative; overflow: hidden;
+    }
+    .banniere-contact::before {
+      content: '';
+      position: absolute; right: -60px; top: 50%;
+      transform: translateY(-50%);
+      width: 400px; height: 400px; border-radius: 50%;
+      border: 50px solid rgba(26,110,255,0.05);
+      pointer-events: none;
+    }
+    .grille-points {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 32px 32px; pointer-events: none;
+    }
+    .contenu-banniere { z-index: 1; position: relative; }
+
+    /* Badge au-dessus du titre */
+    .badge-page {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--couleur-bleu-fondu);
+      border: 1px solid rgba(26,110,255,0.3);
+      color: var(--couleur-bleu);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 11px;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 20px;
+      margin-bottom: 18px;
+    }
+    .titre-page {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; font-size: 56px;
+      text-transform: uppercase; letter-spacing: 2px;
+      line-height: 1; margin-bottom: 14px;
+    }
+    .titre-page .accent-jaune { color: var(--couleur-jaune); }
+    .sous-titre-page {
+      font-size: 15px; font-weight: 300;
+      color: var(--couleur-texte-doux); line-height: 1.6;
+      max-width: 480px;
+    }
+
+    /* =====================================================
+       CONTENU PRINCIPAL — grille 2 colonnes
+       À gauche : infos de contact
+       À droite : formulaire de message
+    ===================================================== */
+    .contenu-principal {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 0;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 60px;
+      gap: 50px;
+    }
+
+    /* ── Colonne gauche : informations ── */
+    .colonne-infos { display: flex; flex-direction: column; gap: 24px; }
+
+    /* Titre de section */
+    .titre-colonne {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; font-size: 22px;
+      text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .titre-colonne span { color: var(--couleur-bleu); }
+
+    .description-colonne {
+      font-size: 13px; color: var(--couleur-texte-muted);
+      line-height: 1.6; margin-bottom: 8px;
+    }
+
+    /* Carte d'information de contact (téléphone, email, adresse) */
+    .carte-info-contact {
+      background: var(--couleur-carte);
+      border: 1px solid var(--couleur-bordure);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex; align-items: flex-start; gap: 16px;
+      transition: all 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .carte-info-contact::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      height: 100%; width: 3px;
+      background: var(--degrade-bleu);
+      transform: scaleY(0); transition: transform 0.25s;
+      transform-origin: top;
+    }
+    .carte-info-contact:hover::before { transform: scaleY(1); }
+    .carte-info-contact:hover {
+      border-color: rgba(26,110,255,0.25);
+      transform: translateX(4px);
+    }
+
+    /* Icône colorée de la carte */
+    .icone-info {
+      width: 44px; height: 44px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .icone-jaune  { background: var(--couleur-jaune-fondu);  border: 1px solid rgba(245,196,0,0.2); }
+    .icone-bleu   { background: var(--couleur-bleu-fondu);   border: 1px solid rgba(26,110,255,0.2); }
+    .icone-orange { background: var(--couleur-orange-fondu); border: 1px solid rgba(255,107,26,0.2); }
+
+    .texte-info h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 15px;
+      letter-spacing: 0.5px; margin-bottom: 4px;
+      color: var(--couleur-texte);
+    }
+    .texte-info p {
+      font-size: 13px; color: var(--couleur-texte-muted); line-height: 1.5;
+    }
+    .texte-info a {
+      color: var(--couleur-bleu); text-decoration: none;
+      font-weight: 500; transition: color 0.2s;
+    }
+    .texte-info a:hover { color: var(--couleur-jaune); }
+
+    /* Carte des horaires d'ouverture */
+    .carte-horaires {
+      background: var(--couleur-carte);
+      border: 1px solid var(--couleur-bordure);
+      border-radius: 12px; padding: 20px;
+    }
+    .titre-horaires {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 14px;
+      letter-spacing: 1px; text-transform: uppercase;
+      color: var(--couleur-jaune); margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .ligne-horaire {
+      display: flex; justify-content: space-between;
+      font-size: 13px; padding: 7px 0;
+      border-bottom: 1px solid var(--couleur-bordure);
+      color: var(--couleur-texte-doux);
+    }
+    .ligne-horaire:last-child { border-bottom: none; }
+    .ligne-horaire .ouvert { color: var(--couleur-succes); font-weight: 600; }
+    .ligne-horaire .ferme  { color: var(--couleur-erreur); font-weight: 600; }
+
+    /* Réseaux sociaux */
+    .titre-reseaux {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 13px;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--couleur-texte-muted); margin-bottom: 12px;
+    }
+    .groupe-reseaux { display: flex; gap: 10px; }
+    .bouton-reseau {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--couleur-carte);
+      border: 1px solid var(--couleur-bordure-2);
+      border-radius: 8px; padding: 10px 16px;
+      color: var(--couleur-texte-doux); text-decoration: none;
+      font-size: 13px; font-weight: 500;
+      transition: all 0.2s;
+    }
+    .bouton-reseau:hover {
+      border-color: var(--couleur-jaune);
+      color: var(--couleur-jaune);
+      background: var(--couleur-jaune-fondu);
+    }
+
+    /* ── Colonne droite : formulaire de contact ── */
+   
+
+    .carte-formulaire-contact {
+      background: linear-gradient(180deg, #1A1C23 0%, #13151A 100%);
+      border: 1px solid var(--couleur-bordure-2);
+      border-radius: 14px; padding: 36px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+    }
+
+    .entete-formulaire-contact {
+      margin-bottom: 28px;
+    }
+    .entete-formulaire-contact h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; font-size: 26px;
+      text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 6px;
+      background: linear-gradient(135deg, #fff 30%, var(--couleur-jaune));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .entete-formulaire-contact p {
+      font-size: 13px; color: var(--couleur-texte-muted); line-height: 1.5;
+    }
+
+    /* Groupes de champs du formulaire */
+    .groupe-champ-contact { margin-bottom: 18px; }
+    .rangee-champs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+
+    /* Étiquettes */
+    .etiquette-contact {
+      display: block; font-size: 11px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--couleur-texte-muted); margin-bottom: 7px;
+    }
+
+    /* Conteneur input avec icône */
+    .conteneur-champ-contact { position: relative; }
+    .icone-champ-contact {
+      position: absolute; left: 14px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px; pointer-events: none; opacity: 0.4;
+    }
+
+    /* Pour le textarea, l'icône est en haut */
+    .icone-champ-contact.icone-haut {
+      top: 16px; transform: none;
+    }
+
+    /* Styles des inputs */
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select.champ-select,
+    textarea.champ-textarea {
+      width: 100%;
+      background: rgba(11,12,15,0.8);
+      border: 1.5px solid var(--couleur-bordure-2);
+      border-radius: 8px;
+      color: var(--couleur-texte);
+      font-family: 'Barlow', sans-serif;
+      font-size: 14px;
+      padding: 12px 14px 12px 44px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    input:focus,
+    select.champ-select:focus,
+    textarea.champ-textarea:focus {
+      border-color: var(--couleur-bleu);
+      box-shadow: 0 0 0 3px var(--couleur-bleu-fondu);
+      background: rgba(26,110,255,0.03);
+    }
+    input::placeholder, textarea.champ-textarea::placeholder { color: var(--couleur-texte-muted); }
+
+    /* Select spécifique */
+    select.champ-select {
+      appearance: none; cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23606575' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+    }
+    select.champ-select option { background: var(--couleur-carte); }
+
+    /* Textarea */
+    textarea.champ-textarea {
+      padding-top: 12px; padding-left: 44px;
+      resize: vertical; min-height: 130px; line-height: 1.5;
+    }
+
+    /* Message de confirmation après envoi */
+    .message-envoi {
+      display: none;
+      background: rgba(0,200,150,0.08);
+      border: 1px solid rgba(0,200,150,0.3);
+      color: var(--couleur-succes);
+      border-radius: 8px; padding: 14px 18px;
+      font-size: 14px; margin-bottom: 18px;
+      align-items: center; gap: 10px;
+    }
+    .message-envoi.visible { display: flex; animation: glissement 0.3s ease; }
+    @keyframes glissement {
+      from { opacity:0; transform:translateY(-8px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* Bouton d'envoi du formulaire */
+    .bouton-envoyer {
+      width: 100%;
+      background: var(--degrade-jaune);
+      color: var(--couleur-fond);
+      border: none; border-radius: 8px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; font-size: 16px;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 15px; cursor: pointer;
+      transition: all 0.2s; margin-top: 6px;
+      box-shadow: 0 4px 20px rgba(245,196,0,0.2);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .bouton-envoyer:hover {
+      box-shadow: 0 8px 28px rgba(245,196,0,0.4);
+      transform: translateY(-2px);
+    }
+    .bouton-envoyer:disabled {
+      background: var(--couleur-bordure-2);
+      color: var(--couleur-texte-muted);
+      cursor: not-allowed; transform: none;
+      box-shadow: none;
+    }
+
+    /* Note de confidentialité sous le bouton */
+    .note-confidentialite {
+      text-align: center; margin-top: 14px;
+      font-size: 11px; color: var(--couleur-texte-muted); line-height: 1.5;
+    }
+
+    /* =====================================================
+       SECTION CARTE / LOCALISATION
+    ===================================================== */
+    .section-localisation {
+      background: var(--couleur-surface);
+      border-top: 1px solid var(--couleur-bordure);
+      padding: 60px;
+    }
+
+    .titre-localisation {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; font-size: 36px;
+      text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 30px;
+    }
+    .titre-localisation span { color: var(--couleur-orange); }
+
+    /* Grille des agences */
+    .grille-agences {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    }
+    .carte-agence {
+      background: var(--couleur-carte);
+      border: 1px solid var(--couleur-bordure);
+      border-radius: 12px; padding: 22px;
+      display: flex; gap: 14px; align-items: flex-start;
+      transition: all 0.2s; position: relative; overflow: hidden;
+    }
+    .carte-agence::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; width: 3px; height: 100%;
+      background: var(--degrade-bleu);
+      transform: scaleY(0); transition: transform 0.25s;
+      transform-origin: top;
+    }
+    .carte-agence:hover::before { transform: scaleY(1); }
+    .carte-agence:hover {
+      border-color: rgba(26,110,255,0.25);
+      transform: translateX(4px);
+    }
+    .icone-agence {
+      width: 44px; height: 44px;
+      background: var(--couleur-bleu);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .infos-agence h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 16px;
+      margin-bottom: 4px; color: var(--couleur-texte);
+    }
+    .infos-agence p {
+      font-size: 12px; color: var(--couleur-texte-muted); line-height: 1.5;
+    }
+    .indicateur-ouvert {
+      display: inline-flex; align-items: center; gap: 5px;
+      color: var(--couleur-succes); font-size: 11px;
+      font-weight: 600; margin-top: 8px; letter-spacing: 0.5px;
+    }
+    .indicateur-ouvert::before {
+      content: ''; width: 7px; height: 7px;
+      background: var(--couleur-succes); border-radius: 50%;
+      animation: pulse-vert 1.5s infinite;
+    }
+    @keyframes pulse-vert {
+      0%,100% { opacity:1; transform:scale(1); }
+      50%     { opacity:0.5; transform:scale(1.3); }
+    }
+
+    /* =====================================================
+       PIED DE PAGE
+    ===================================================== */
+    .pied-de-page {
+      background: #070809;
+      border-top: 2px solid var(--couleur-jaune);
+      padding: 50px 60px 28px;
+    }
+    .grille-pied {
+      display: grid; grid-template-columns: 1.8fr 1fr 1fr;
+      gap: 50px; padding-bottom: 36px;
+      border-bottom: 1px solid var(--couleur-bordure); margin-bottom: 28px;
+    }
+    .bloc-marque-pied .nom-marque { font-size: 22px; margin-bottom: 12px; display: block; }
+    .bloc-marque-pied p { font-size: 13px; color: var(--couleur-texte-muted); line-height: 1.7; max-width: 280px; }
+    .colonne-pied h5 {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--couleur-jaune); margin-bottom: 16px;
+    }
+    .colonne-pied a {
+      display: block; color: var(--couleur-texte-muted);
+      text-decoration: none; font-size: 13px;
+      margin-bottom: 10px; transition: color 0.2s;
+    }
+    .colonne-pied a:hover { color: var(--couleur-texte); }
+    .bas-pied {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .bas-pied p { font-size: 12px; color: var(--couleur-texte-muted); }
+    .bas-pied p span { color: var(--couleur-jaune); }
+    .liens-sociaux { display: flex; gap: 10px; }
+    .bouton-social {
+      width: 34px; height: 34px;
+      background: var(--couleur-carte);
+      border: 1px solid var(--couleur-bordure-2);
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; cursor: pointer; transition: all 0.2s;
+      text-decoration: none; color: var(--couleur-texte-muted);
+    }
+    .bouton-social:hover {
+      background: var(--couleur-jaune);
+      border-color: var(--couleur-jaune);
+      color: var(--couleur-fond);
+    }
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+    @media (max-width: 900px) {
+      .contenu-principal { grid-template-columns: 1fr; padding: 40px 20px; }
+      .grille-agences    { grid-template-columns: 1fr; }
+      .grille-pied       { grid-template-columns: 1fr; gap: 30px; }
+      .section-localisation { padding: 40px 20px; }
+    }
+    @media (max-width: 600px) {
+      .entete, .pied-de-page { padding-left: 20px; padding-right: 20px; }
+      .banniere-contact      { padding: 40px 20px; }
+      .titre-page            { font-size: 38px; }
+      .rangee-champs         { grid-template-columns: 1fr; }
+      .navigation-entete     { display: none; }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+     EN-TÊTE
+════════════════════════════════════════════ -->
+<header class="entete">
+  <a href="accueil.html" class="zone-logo">
+    <!--
+      EMPLACEMENT LOGO :
+      <img src="image_projet/logo.png" alt="Logo Magnong" width="48"/>
+    -->
+    <div class="emplacement-logo"><img src="image_projet/logo.png"alt="mon logo"style="width:50px;height:48px"></div>
+    <div class="nom-marque">Magnong<span> Store</span></div>
+  </a>
+
+  <nav class="navigation-entete">
+    <a href="accueil.html"       class="lien-nav">Accueil</a>
+    <a href="authentification.php" class="lien-nav">Catalogue</a>
+    <a href="#section-agences"   class="lien-nav">Agences</a>
+    <a href="contact.html"       class="lien-nav actif">Contact</a>
+  </nav>
+
+  <a href="authentification.php" class="bouton-connexion-entete">🔐 Connexion</a>
+</header>
+
+<!-- ════════════════════════════════════════════
+     BANNIÈRE HÉRO DE LA PAGE
+════════════════════════════════════════════ -->
+<div class="banniere-contact">
+  <div class="grille-points"></div>
+  <div class="contenu-banniere">
+    <div class="badge-page">📩 Nous contacter</div>
+    <h1 class="titre-page">
+      Parlons-<span class="accent-jaune">nous</span>
+    </h1>
+    <p class="sous-titre-page">
+      Une question, une commande, un renseignement ?
+      Notre équipe est disponible du lundi au samedi pour vous répondre.
+    </p>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     CONTENU PRINCIPAL
+     Infos de contact (gauche) + Formulaire (droite)
+════════════════════════════════════════════ -->
+<div class="contenu-principal">
+
+  <!-- ── COLONNE GAUCHE : Informations ── -->
+  <div class="colonne-infos">
+
+    <div>
+      <h2 class="titre-colonne">Nos <span>Coordonnées</span></h2>
+      <p class="description-colonne">
+        Contactez-nous par téléphone, e-mail ou rendez-vous directement dans l'une de nos agences.
+      </p>
+    </div>
+
+    <!-- Téléphone -->
+    <div class="carte-info-contact">
+      <div class="icone-info icone-jaune">📞</div>
+      <div class="texte-info">
+        <h4>Téléphone</h4>
+        <p><a href="tel:+237699000000">+237 699 000 000</a></p>
+        <p><a href="tel:+237677000000">+237 677 000 000</a></p>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="carte-info-contact">
+      <div class="icone-info icone-bleu">✉️</div>
+      <div class="texte-info">
+        <h4>Adresse e-mail</h4>
+        <p><a href="mailto:contact@magnong.cm">contact@magnong.cm</a></p>
+        <p><a href="mailto:commandes@magnong.cm">commandes@magnong.cm</a></p>
+      </div>
+    </div>
+
+    <!-- Adresse -->
+    <div class="carte-info-contact">
+      <div class="icone-info icone-orange">📍</div>
+      <div class="texte-info">
+        <h4>Siège social</h4>
+        <p>Boulevard Principal, Centre-Ville</p>
+        <p>Yaoundé, Cameroun</p>
+      </div>
+    </div>
+
+    <!-- Horaires -->
+    <div class="carte-horaires">
+      <div class="titre-horaires">🕐 Horaires d'ouverture</div>
+      <div class="ligne-horaire">
+        <span>Lundi – Vendredi</span>
+        <span class="ouvert">07h30 – 18h00</span>
+      </div>
+      <div class="ligne-horaire">
+        <span>Samedi</span>
+        <span class="ouvert">08h00 – 15h00</span>
+      </div>
+      <div class="ligne-horaire">
+        <span>Dimanche</span>
+        <span class="ferme">Fermé</span>
+      </div>
+    </div>
+
+    <!-- Réseaux sociaux -->
+    <div>
+      <div class="titre-reseaux">Suivez-nous</div>
+      <div class="groupe-reseaux">
+        <a href="#" class="bouton-reseau">f Facebook</a>
+        <a href="#" class="bouton-reseau">in LinkedIn</a>
+        <a href="#" class="bouton-reseau">📷 Instagram</a>
+      </div>
+    </div>
+
+  </div><!-- fin colonne-infos -->
+
+  <!-- ── COLONNE DROITE : Formulaire de contact ── -->
+  <div class="colonne-formulaire">
+    <div class="carte-formulaire-contact">
+
+      <div class="entete-formulaire-contact">
+        <h3>Envoyer un message</h3>
+        <p>Remplissez le formulaire ci-dessous et nous vous répondrons dans les 24h.</p>
+      </div>
+
+      <!-- Message de succès (affiché après envoi) -->
+      <div class="message-envoi" id="message-succes">
+        ✅ Votre message a été envoyé avec succès ! Nous vous répondrons sous 24h.
+      </div>
+
+      <!-- Formulaire de contact -->
+      <form id="formulaire-contact" onsubmit="envoyerMessage(event)">
+
+        <!-- Prénom + Nom -->
+        <div class="groupe-champ-contact">
+          <div class="rangee-champs">
+            <div>
+              <label class="etiquette-contact" for="contact-prenom">Prénom *</label>
+              <div class="conteneur-champ-contact">
+                <span class="icone-champ-contact">👤</span>
+                <input type="text" id="contact-prenom" name="prenom"
+                       placeholder="Divine" required/>
+              </div>
+            </div>
+            <div>
+              <label class="etiquette-contact" for="contact-nom">Nom *</label>
+              <div class="conteneur-champ-contact">
+                <span class="icone-champ-contact">👤</span>
+                <input type="text" id="contact-nom" name="nom"
+                       placeholder="Makamte" required/>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="groupe-champ-contact">
+          <label class="etiquette-contact" for="contact-email">Adresse e-mail *</label>
+          <div class="conteneur-champ-contact">
+            <span class="icone-champ-contact">✉️</span>
+            <input type="email" id="contact-email" name="email"
+                   placeholder="exemple@email.com" required/>
+          </div>
+        </div>
+
+        <!-- Téléphone -->
+        <div class="groupe-champ-contact">
+          <label class="etiquette-contact" for="contact-tel">Téléphone</label>
+          <div class="conteneur-champ-contact">
+            <span class="icone-champ-contact">📱</span>
+            <input type="tel" id="contact-tel" name="telephone"
+                   placeholder="+237 6XX XXX XXX"/>
+          </div>
+        </div>
+
+        <!-- Sujet (select) -->
+        <div class="groupe-champ-contact">
+          <label class="etiquette-contact" for="contact-sujet">Sujet *</label>
+          <div class="conteneur-champ-contact">
+            <span class="icone-champ-contact">📋</span>
+            <select class="champ-select" id="contact-sujet" name="sujet" required>
+              <option value="">Choisissez un sujet…</option>
+              <option value="commande">Suivi de commande</option>
+              <option value="produit">Renseignement produit</option>
+              <option value="retour">Retour / Remboursement</option>
+              <option value="partenariat">Partenariat / Devis</option>
+              <option value="autre">Autre demande</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Message -->
+        <div class="groupe-champ-contact">
+          <label class="etiquette-contact" for="contact-message">Message *</label>
+          <div class="conteneur-champ-contact">
+            <span class="icone-champ-contact icone-haut">💬</span>
+            <textarea class="champ-textarea" id="contact-message" name="message"
+                      placeholder="Décrivez votre demande en détail…"
+                      required></textarea>
+          </div>
+        </div>
+
+        <!-- Bouton d'envoi -->
+        <button type="submit" class="bouton-envoyer" id="bouton-envoi">
+          <span>Envoyer le message</span> →
+        </button>
+
+        <p class="note-confidentialite">
+          🔒 Vos données sont protégées et ne seront jamais partagées avec des tiers.
+        </p>
+
+      </form>
+    </div>
+  </div><!-- fin colonne-formulaire -->
+
+</div><!-- fin contenu-principal -->
+
+<!-- ════════════════════════════════════════════
+     SECTION LOCALISATION DES AGENCES
+════════════════════════════════════════════ -->
+<section class="section-localisation" id="section-agences">
+  <h2 class="titre-localisation">Nos <span>Agences</span></h2>
+  <div class="grille-agences">
+
+    <div class="carte-agence">
+      <div class="icone-agence">📍</div>
+      <div class="infos-agence">
+        <h4>Agence Centre-Ville</h4>
+        <p>Boulevard Principal, Yaoundé</p>
+        <p>+237 699 000 001</p>
+        <span class="indicateur-ouvert">Ouvert maintenant</span>
+      </div>
+    </div>
+
+    <div class="carte-agence">
+      <div class="icone-agence">📍</div>
+      <div class="infos-agence">
+        <h4>Agence Douala</h4>
+        <p>Rue du Commerce, Akwa</p>
+        <p>+237 699 000 002</p>
+        <span class="indicateur-ouvert">Ouvert maintenant</span>
+      </div>
+    </div>
+
+    <div class="carte-agence">
+      <div class="icone-agence">📍</div>
+      <div class="infos-agence">
+        <h4>Agence Bafoussam</h4>
+        <p>Carrefour du Marché Central</p>
+        <p>+237 699 000 003</p>
+        <span class="indicateur-ouvert">Ouvert maintenant</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     PIED DE PAGE
+════════════════════════════════════════════ -->
+<footer class="pied-de-page">
+  <div class="grille-pied">
+    <div class="bloc-marque-pied">
+      <span class="nom-marque">Magnong<span> Store</span></span>
+      <p>Votre spécialiste pneus &amp; accessoires auto au Cameroun.</p>
+    </div>
+    <div class="colonne-pied">
+      <h5>Navigation</h5>
+      <a href="accueil.html">Accueil</a>
+      <a href="authentification.php">Catalogue</a>
+      <a href="#section-agences">Nos Agences</a>
+    </div>
+    <div class="colonne-pied">
+      <h5>Assistance</h5>
+      <a href="contact.html">Contact</a>
+      <a href="#">FAQ</a>
+      <a href="authentification.php">Mon compte</a>
+    </div>
+  </div>
+  <div class="bas-pied">
+    <p>© 2026 <span>Magnong Store</span>. Tous droits réservés.</p>
+    <div class="liens-sociaux">
+      <a class="bouton-social" href="#">f</a>
+      <a class="bouton-social" href="#">in</a>
+      <a class="bouton-social" href="#">📷</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ════════════════════════════════════════════════════
+  // SCRIPTS JAVASCRIPT — MAKAMTE Divine, BTS GL
+  // Gestion de la soumission du formulaire de contact
+  // avec simulation d'envoi et message de confirmation
+  // ════════════════════════════════════════════════════
+
+  // Simule l'envoi du formulaire de contact
+  // En production, il faudrait envoyer les données à un fichier PHP
+  // avec fetch() ou une vraie soumission de formulaire
+  function envoyerMessage(evenement) {
+    // On empêche le rechargement de la page par défaut
+    evenement.preventDefault();
+
+    const bouton   = document.getElementById('bouton-envoi');
+    const formulaire = document.getElementById('formulaire-contact');
+    const messageSucees = document.getElementById('message-succes');
+
+    // Simulation du chargement
+    bouton.disabled = true;
+    bouton.innerHTML = '⏳ Envoi en cours…';
+
+    // Simule un délai réseau de 1.5 secondes
+    setTimeout(() => {
+      formulaire.style.display = 'none';
+      messageSucees.classList.add('visible');
+      // Scroll vers le message de succès
+      messageSucees.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 1500);
+  }
+</script>
+</body>
+</html>

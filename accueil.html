@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!--
+  =====================================================
+   PROJET   : Magnong Store — Application Web
+   FICHIER  : accueil.html
+   RÔLE     : Page d'accueil (landing page)
+
+   ÉTUDIANTE : MAKAMTE Divine
+   FILIÈRE   : BTS Génie Logiciel — 1ère année
+   ANNÉE     : 2025 – 2026
+  =====================================================
+  -->
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Magnong Store – Pneus & Accessoires Auto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+
+    /* =====================================================
+       VARIABLES CSS — palette plus claire et lumineuse
+       Fond : bleu-nuit profond (plus clair que le noir pur)
+       pour que la page soit plus agréable à lire
+    ===================================================== */
+    :root {
+      --j: #F5C400;          --jf: #D4A900;       --jd: rgba(245,196,0,0.12);
+      --b: #1A6EFF;          --bf: #1258CC;        --bd: rgba(26,110,255,0.12);
+      --o: #FF6B1A;          --od: rgba(255,107,26,0.13);
+      --v: #00C896;          --vd: rgba(0,200,150,0.12);
+
+      /* Fond bleu-nuit éclairci — plus vivant que le noir pur */
+      --fond:     #1A1D2E;
+      --surface:  #20243A;
+      --carte:    #272B45;
+      --bord:     #323759;
+      --bord2:    #3E4470;
+
+      --texte:    #FFFFFF;
+      --doux:     #C8CEEA;
+      --muted:    #7880A8;
+
+      --deg-j: linear-gradient(135deg,#F5C400,#D4A900);
+      --deg-b: linear-gradient(135deg,#1A6EFF,#0A4FCC);
+      --deg-o: linear-gradient(135deg,#FF6B1A,#E5550A);
+      --deg-v: linear-gradient(135deg,#00C896,#009970);
+      /* Dégradé du héro — bleu-nuit avec reflets violets */
+      --deg-hero: linear-gradient(135deg,#1A1D2E 0%,#1E234A 50%,#1A1D3E 100%);
+    }
+
+    *{ margin:0; padding:0; box-sizing:border-box; }
+
+    body{
+      font-family:'Barlow',sans-serif;
+      background:var(--fond);
+      color:var(--texte);
+      overflow-x:hidden;
+      scrollbar-width:thin;
+      scrollbar-color:var(--j) var(--surface);
+    }
+
+    /* =====================================================
+       EN-TÊTE — verre dépoli, sticky
+    ===================================================== */
+    .entete{
+      position:sticky; top:0; z-index:100;
+      background:rgba(26,29,46,0.96);
+      backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--bord2);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 60px; height:72px; gap:24px;
+    }
+
+    .zone-logo{ display:flex; align-items:center; gap:14px; text-decoration:none; flex-shrink:0; }
+    .emplacement-logo{
+      width:48px; height:48px;
+      border:2px dashed var(--j); border-radius:10px;
+      display:flex; align-items:center; justify-content:center;
+      color:var(--j); font-size:9px; font-weight:700;
+      text-align:center; line-height:1.3;
+      transition:background 0.2s;
+    }
+    .emplacement-logo:hover{ background:var(--jd); }
+    .nom-marque{
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:900; font-size:26px;
+      letter-spacing:3px; text-transform:uppercase; color:var(--texte);
+    }
+    .nom-marque span{ color:var(--j); }
+
+    /* Navigation : seulement Catalogue + Contact */
+    .nav-principale{ display:flex; align-items:center; gap:4px; flex:1; justify-content:center; }
+    .lien-nav{
+      color:var(--doux); text-decoration:none;
+      font-size:13px; font-weight:500;
+      letter-spacing:1px; text-transform:uppercase;
+      padding:8px 20px; border-radius:8px; transition:all 0.2s;
+    }
+    .lien-nav:hover{ color:var(--texte); background:var(--carte); }
+
+    .actions-entete{ display:flex; align-items:center; gap:10px; flex-shrink:0; }
+    .bouton-icone{
+      background:var(--carte); border:1px solid var(--bord2);
+      color:var(--doux); width:40px; height:40px; border-radius:8px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:17px; cursor:pointer; transition:all 0.2s; text-decoration:none;
+    }
+    .bouton-icone:hover{ border-color:var(--j); color:var(--j); }
+    .bouton-connexion{
+      background:var(--deg-j); color:var(--fond);
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:800; font-size:14px;
+      letter-spacing:1.5px; text-transform:uppercase;
+      padding:10px 24px; border:none; border-radius:8px;
+      cursor:pointer; transition:all 0.2s;
+      text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+    }
+    .bouton-connexion:hover{ transform:translateY(-1px); box-shadow:0 6px 20px rgba(245,196,0,0.4); }
+
+    /* =====================================================
+       SECTION HÉRO — plus lumineuse avec effet mesh
+    ===================================================== */
+    .section-hero{
+      background:var(--deg-hero);
+      min-height:580px;
+      display:flex; align-items:center;
+      padding:90px 60px;
+      position:relative; overflow:hidden;
+    }
+
+    /* Cercles décoratifs plus lumineux */
+    .section-hero::before{
+      content:'';
+      position:absolute; right:-60px; top:50%;
+      transform:translateY(-50%);
+      width:600px; height:600px; border-radius:50%;
+      border:80px solid rgba(26,110,255,0.08);
+      pointer-events:none;
+    }
+    .section-hero::after{
+      content:'';
+      position:absolute; right:80px; top:50%;
+      transform:translateY(-50%);
+      width:420px; height:420px; border-radius:50%;
+      border:55px solid rgba(245,196,0,0.10);
+      pointer-events:none;
+    }
+
+    /* Tache lumineuse bleue en haut à droite */
+    .hero-lueur{
+      position:absolute; right:10%; top:10%;
+      width:350px; height:350px; border-radius:50%;
+      background:radial-gradient(circle,rgba(26,110,255,0.14) 0%,transparent 70%);
+      pointer-events:none;
+    }
+    /* Tache lumineuse jaune en bas à gauche */
+    .hero-lueur-j{
+      position:absolute; left:5%; bottom:5%;
+      width:280px; height:280px; border-radius:50%;
+      background:radial-gradient(circle,rgba(245,196,0,0.08) 0%,transparent 70%);
+      pointer-events:none;
+    }
+
+    .grille-points{
+      position:absolute; inset:0;
+      background-image:radial-gradient(circle,rgba(255,255,255,0.055) 1px,transparent 1px);
+      background-size:32px 32px; pointer-events:none;
+    }
+
+    .contenu-hero{
+      max-width:600px; z-index:1;
+      animation:entree-hero 0.8s ease both;
+    }
+    @keyframes entree-hero{
+      from{ opacity:0; transform:translateY(28px); }
+      to  { opacity:1; transform:translateY(0); }
+    }
+
+    .badge-hero{
+      display:inline-flex; align-items:center; gap:6px;
+      background:var(--bd); border:1px solid rgba(26,110,255,0.35);
+      color:var(--b);
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:700; font-size:12px;
+      letter-spacing:2px; text-transform:uppercase;
+      padding:5px 16px; border-radius:20px; margin-bottom:24px;
+    }
+
+    .titre-hero{
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:900; font-size:78px;
+      line-height:0.93; text-transform:uppercase;
+      letter-spacing:2px; margin-bottom:22px;
+    }
+    .titre-hero .accent-j{ color:var(--j); }
+    .titre-hero .accent-b{ color:var(--b); }
+
+    .description-hero{
+      font-size:16px; font-weight:300; color:var(--doux);
+      line-height:1.75; margin-bottom:44px; max-width:480px;
+    }
+
+    .groupe-boutons{
+      display:flex; gap:14px; flex-wrap:wrap; align-items:center;
+    }
+    .bouton-primaire{
+      background:var(--deg-j); color:var(--fond);
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:800; font-size:15px;
+      letter-spacing:1.5px; text-transform:uppercase;
+      padding:15px 40px; border:none; border-radius:10px;
+      cursor:pointer; transition:all 0.2s; text-decoration:none;
+      display:inline-flex; align-items:center; gap:8px;
+      box-shadow:0 6px 24px rgba(245,196,0,0.3);
+    }
+    .bouton-primaire:hover{ transform:translateY(-2px); box-shadow:0 12px 32px rgba(245,196,0,0.45); }
+    .bouton-secondaire{
+      background:transparent; color:var(--doux);
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:700; font-size:15px;
+      letter-spacing:1.5px; text-transform:uppercase;
+      padding:14px 34px; border:1.5px solid var(--bord2);
+      border-radius:10px; cursor:pointer; transition:all 0.2s; text-decoration:none;
+    }
+    .bouton-secondaire:hover{ border-color:var(--b); color:var(--b); }
+
+    /* =====================================================
+       BARRE STATISTIQUES — fond jaune vif
+    ===================================================== */
+    .barre-stats{
+      background:var(--deg-j);
+      padding:24px 60px;
+      display:flex; justify-content:space-around; align-items:center; gap:20px;
+    }
+    .stat{ text-align:center; }
+    .stat-chiffre{
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:900; font-size:36px; color:var(--fond); line-height:1;
+    }
+    .stat-libelle{
+      font-size:11px; font-weight:600;
+      color:rgba(0,0,0,0.5); text-transform:uppercase;
+      letter-spacing:1.5px; margin-top:4px;
+    }
+    .stat-sep{ width:1px; height:42px; background:rgba(0,0,0,0.15); }
+
+    /* =====================================================
+       SECTIONS GÉNÉRIQUES
+    ===================================================== */
+    .section{ padding:80px 60px; }
+    .section-alt{ background:var(--surface); }
+
+    .entete-section{
+      display:flex; justify-content:space-between; align-items:flex-end;
+      margin-bottom:42px;
+    }
+    .entete
+    .titre-section{
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:900; font-size:44px;
+      text-transform:uppercase; letter-spacing:1px; line-height:1;
+    }
+    .titre-section .accent-j { color:var(--j); }
+    .titre-section .accent-b { color:var(--b); }
+    .titre-section .accent-o { color:var(--o); }
+    .lien-voir-tout{
+      color:var(--muted); font-size:13px; font-weight:500;
+      text-decoration:none; display:flex; align-items:center; gap:4px; transition:color 0.2s;
+    }
+    .lien-voir-tout:hover{ color:var(--j); }
+
+    /* =====================================================
+       CATÉGORIES — 4 cartes avec effet hover coloré
+    ===================================================== */
+    .grille-categories{
+      display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
+    }
+    .carte-cat{
+      background:var(--carte); border:1px solid var(--bord);
+      border-radius:14px; padding:32px 20px;
+      display:flex; flex-direction:column; align-items:center; gap:14px;
+      text-align:center; text-decoration:none;
+      transition:all 0.25s; position:relative; overflow:hidden;
+    }
+    /* Barre colorée en bas au survol */
+    .carte-cat::after{
+      content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
+      background:var(--deg-j); transform:scaleX(0); transition:transform 0.25s;
+    }
+    .carte-cat:hover::after{ transform:scaleX(1); }
+    .carte-cat:hover{
+      border-color:rgba(245,196,0,0.35);
+      transform:translateY(-5px);
+      box-shadow:0 16px 48px rgba(0,0,0,0.35);
+      background:var(--surface);
+    }
+    .ico-cat{
+      width:68px; height:68px;
+      background:var(--jd); border:1px solid rgba(245,196,0,0.22);
+      border-radius:50%; display:flex; align-items:center; justify-content:center;
+      font-size:30px; transition:all 0.25s;
+    }
+    .carte-cat:hover .ico-cat{
+      background:var(--deg-j); transform:scale(1.08);
+    }
+    .nom-cat{
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:700; font-size:17px; letter-spacing:1px;
+      text-transform:uppercase; color:var(--texte);
+    }
+    .desc-cat{ font-size:12px; color:var(--muted); line-height:1.55; }
+
+    /* =====================================================
+       PRODUITS VEDETTES — 3 cartes
+    ===================================================== */
+    .grille-produits{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+
+    .carte-produit{
+      background:var(--carte); border:1px solid var(--bord);
+      border-radius:14px; overflow:hidden;
+      transition:all 0.25s;
+    }
+    .carte-produit:hover{
+      border-color:rgba(245,196,0,0.3);
+      transform:translateY(-5px);
+      box-shadow:0 20px 54px rgba(0,0,0,0.4);
+    }
+    .img-produit{
+      background:linear-gradient(135deg,var(--surface) 0%,#14172A 100%);
+      height:200px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:76px; border-bottom:1px solid var(--bord); position:relative;
+    }
+    .badge-img{
+      position:absolute; top:12px; left:12px;
+      font-family:'Barlow Condensed',sans-serif; font-weight:700;
+      font-size:10px; letter-spacing:1.5px; text-transform:uppercase;
+      padding:3px 10px; border-radius:5px;
+    }
+    .bg-j{ background:var(--j);  color:var(--fond); }
+    .bg-b{ background:var(--b);  color:#fff; }
+    .bg-o{ background:var(--o);  color:#fff; }
+
+    .infos-produit{ padding:20px; }
+    .sous-cat-produit{
+      font-size:11px; font-weight:600; letter-spacing:1.5px;
+      text-transform:uppercase; color:var(--b); margin-bottom:6px;
+    }
+    .nom-produit{
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:700; font-size:21px; margin-bottom:4px; color:var(--texte);
+    }
+    .desc-produit{ font-size:12px; color:var(--muted); margin-bottom:16px; line-height:1.5; }
+    .pied-produit{
+      display:flex; align-items:center; justify-content:space-between;
+      padding-top:14px; border-top:1px solid var(--bord);
+    }
+    .prix-produit{
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:800; font-size:24px; color:var(--j);
+    }
+    .prix-produit small{ font-size:13px; color:var(--muted); font-weight:400; }
+    /* Lien "commander" discret à la place du bouton panier */
+    .lien-commander{
+      color:var(--b); font-size:12px; font-weight:600;
+      text-decoration:none; letter-spacing:0.5px;
+      display:flex; align-items:center; gap:4px; transition:color 0.2s;
+    }
+    .lien-commander:hover{ color:var(--j); }
+
+    /* =====================================================
+       BANDEAU PROMOTIONNEL
+    ===================================================== */
+    .bandeau-promo{
+      background:linear-gradient(135deg,#1E0F00 0%,#2A1500 50%,#1E0F00 100%);
+      border-top:1px solid rgba(255,107,26,0.22);
+      border-bottom:1px solid rgba(255,107,26,0.22);
+      padding:44px 60px;
+      display:flex; align-items:center; justify-content:space-between; gap:30px;
+    }
+    .texte-promo{ flex:1; }
+    .etiquette-promo{
+      display:inline-flex; align-items:center; gap:6px;
+      background:rgba(255,107,26,0.12);
+      border:1px solid rgba(255,107,26,0.3);
+      color:var(--o);
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:700; font-size:11px;
+      letter-spacing:2px; text-transform:uppercase;
+      padding:4px 14px; border-radius:20px; margin-bottom:14px;
+    }
+    .titre-promo{
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:900; font-size:42px;
+      text-transform:uppercase; line-height:1; margin-bottom:12px;
+    }
+    .titre-promo span{ color:var(--o); }
+    .desc-promo{ font-size:14px; color:var(--doux); line-height:1.65; }
+    .bouton-promo{
+      background:var(--deg-o); color:#fff;
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:800; font-size:15px;
+      letter-spacing:1.5px; text-transform:uppercase;
+      padding:16px 40px; border:none; border-radius:10px;
+      cursor:pointer; transition:all 0.2s;
+      white-space:nowrap; text-decoration:none;
+      box-shadow:0 6px 24px rgba(255,107,26,0.3);
+    }
+    .bouton-promo:hover{ transform:translateY(-2px); box-shadow:0 12px 30px rgba(255,107,26,0.5); }
+
+    /* =====================================================
+       AGENCES
+    ===================================================== */
+    .grille-agences{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .carte-agence{
+      background:var(--carte); border:1px solid var(--bord);
+      border-radius:14px; padding:26px;
+      display:flex; gap:16px; align-items:flex-start;
+      transition:all 0.2s; position:relative; overflow:hidden;
+    }
+    .carte-agence::before{
+      content:''; position:absolute; top:0; left:0;
+      width:4px; height:100%; background:var(--deg-b);
+      transform:scaleY(0); transition:transform 0.25s; transform-origin:top;
+    }
+    .carte-agence:hover::before{ transform:scaleY(1); }
+    .carte-agence:hover{ border-color:rgba(26,110,255,0.28); transform:translateX(5px); }
+    .ico-agence{
+      width:46px; height:46px; background:var(--deg-b);
+      border-radius:10px; display:flex; align-items:center;
+      justify-content:center; font-size:20px; flex-shrink:0;
+    }
+    .infos-agence h4{
+      font-family:'Barlow Condensed',sans-serif;
+      font-weight:700; font-size:17px; margin-bottom:5px; color:var(--texte);
+    }
+    .infos-agence p{ font-size:12px; color:var(--muted); line-height:1.55; }
+    .indicateur-ouvert{
+      display:inline-flex; align-items:center; gap:5px;
+      color:var(--v); font-size:11px; font-weight:600;
+      margin-top:10px; letter-spacing:0.5px;
+    }
+    .indicateur-ouvert::before{
+      content:''; width:7px; height:7px;
+      background:var(--v); border-radius:50%;
+      animation:pulse 1.5s infinite;
+    }
+    @keyframes pulse{ 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.5;transform:scale(1.3);} }
+
+    /* =====================================================
+       PIED DE PAGE
+    ===================================================== */
+    .pied-de-page{
+      background:#0F1120;
+      border-top:2px solid var(--j);
+      padding:54px 60px 28px;
+    }
+    .grille-pied{
+      display:grid; grid-template-columns:1.8fr 1fr 1fr; gap:50px;
+      padding-bottom:36px; border-bottom:1px solid var(--bord); margin-bottom:28px;
+    }
+    .bloc-marque-pied p{ font-size:13px; color:var(--muted); line-height:1.75; max-width:280px; margin-top:12px; }
+    .colonne-pied h5{
+      font-family:'Barlow Condensed',sans-serif; font-weight:700;
+      font-size:13px; letter-spacing:2px; text-transform:uppercase;
+      color:var(--j); margin-bottom:16px;
+    }
+    .colonne-pied a{
+      display:block; color:var(--muted); text-decoration:none;
+      font-size:13px; margin-bottom:10px; transition:color 0.2s;
+    }
+    .colonne-pied a:hover{ color:var(--texte); }
+    .bas-pied{ display:flex; justify-content:space-between; align-items:center; }
+    .bas-pied p{ font-size:12px; color:var(--muted); }
+    .bas-pied p span{ color:var(--j); }
+    .liens-sociaux{ display:flex; gap:10px; }
+    .bouton-social{
+      width:34px; height:34px; background:var(--carte);
+      border:1px solid var(--bord2); border-radius:7px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:14px; cursor:pointer; transition:all 0.2s;
+      text-decoration:none; color:var(--muted);
+    }
+    .bouton-social:hover{ background:var(--j); border-color:var(--j); color:var(--fond); }
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+    @media(max-width:1024px){
+      .grille-categories{ grid-template-columns:repeat(2,1fr); }
+      .grille-produits  { grid-template-columns:repeat(2,1fr); }
+    }
+    @media(max-width:768px){
+      .entete,.section,.barre-stats,.bandeau-promo,.pied-de-page{ padding-left:20px; padding-right:20px; }
+      .section-hero{ padding:60px 20px; }
+      .titre-hero{ font-size:52px; }
+      .nav-principale{ display:none; }
+      .grille-categories{ grid-template-columns:1fr 1fr; }
+      .grille-produits  { grid-template-columns:1fr; }
+      .grille-agences   { grid-template-columns:1fr; }
+      .grille-pied      { grid-template-columns:1fr; gap:30px; }
+      .barre-stats      { flex-wrap:wrap; gap:16px; }
+      .stat-sep         { display:none; }
+      .bandeau-promo    { flex-direction:column; text-align:center; }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     EN-TÊTE — Catalogue + Contact + Connexion
+════════════════════════════════════════ -->
+<header class="entete">
+
+  <a href="accueil.html" class="zone-logo">
+    <div class="emplacement-logo"><img src="image_projet/logo.png"alt="mon logo"style="width:50px;height:48px"></div>
+    <div class="nom-marque">Magnong<span> Store</span></div>
+  </a>
+
+  <!-- Navigation simplifiée : Catalogue et Contact uniquement -->
+  <nav class="nav-principale">
+    <a href="authentification.php" class="lien-nav">Catalogue</a>
+    <a href="contact.html"         class="lien-nav">Contact</a>
+  </nav>
+
+  <div class="actions-entete">
+   
+    <a href="authentification.php" class="bouton-connexion">🔐 Connexion</a>
+  </div>
+
+</header>
+
+<!-- ════════════════════════════════════════
+     SECTION HÉRO
+════════════════════════════════════════ -->
+<section class="section-hero">
+  <div class="grille-points"></div>
+  <div class="hero-lueur"></div>
+  <div class="hero-lueur-j"></div>
+
+  <div class="contenu-hero">
+    <div class="badge-hero">✦ Livraison disponible en agence</div>
+
+    <h1 class="titre-hero">
+      Votre Route,<br/>
+      <span class="accent-j">Notre</span>
+      <span class="accent-b"> Priorité</span>
+    </h1>
+
+    <p class="description-hero">
+      Pneus, jantes et accessoires auto de qualité.
+      Commandez en ligne et retirez dans l'agence la plus proche de chez vous.
+    </p>
+
+    <div class="groupe-boutons">
+      <a href="authentification.php" class="bouton-primaire">🛞 Voir le catalogue</a>
+      <a href="#section-agences"     class="bouton-secondaire">Nos agences →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     BARRE STATISTIQUES
+════════════════════════════════════════ -->
+<div class="barre-stats">
+  <div class="stat"><div class="stat-chiffre">500+</div><div class="stat-libelle">Références</div></div>
+  <div class="stat-sep"></div>
+  <div class="stat"><div class="stat-chiffre">12</div><div class="stat-libelle">Agences</div></div>
+  <div class="stat-sep"></div>
+  <div class="stat"><div class="stat-chiffre">24h</div><div class="stat-libelle">Livraison rapide</div></div>
+  <div class="stat-sep"></div>
+  <div class="stat"><div class="stat-chiffre">5★</div><div class="stat-libelle">Satisfaction client</div></div>
+</div>
+
+
+
+<!-- ════════════════════════════════════════
+     PRODUITS VEDETTES — sans bouton panier
+════════════════════════════════════════ -->
+<section class="section section-alt">
+  <div class="entete-section">
+    <div class="titre-section">Produits <span class="accent-b">Vedettes</span></div>
+    <a href="authentification.php" class="lien-voir-tout">Voir tout →</a>
+  </div>
+  <div class="grille-produits">
+
+    <div class="carte-produit">
+      <div class="img-produit">
+        <img src="image_projet/IMG-20260317-WA0004.jpg"alt="mon image"style="width:20000px;height:200px">
+        <span class="badge-img bg-j">Été</span>
+      </div>
+      <div class="infos-produit">
+        <div class="sous-cat-produit">Michelin</div>
+        <div class="nom-produit">Pneu Tout-Terrain </div>
+        <div class="desc-produit">Pneu tout-terrain grande taille pour véhicules 4x4 et camionnettes. Sculpture profonde en croix offrant une excellente adhérence sur sol meuble, latérite et routes dégradées. Très adapté aux zones rurales du Cameroun. Carcasse renforcée résistant aux pierres et aux racines</div>
+        <div class="pied-produit">
+          <div class="prix-produit">85 000 <small>FCFA</small></div>
+          <a href="authentification.php" class="lien-commander">Commander →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="carte-produit">
+      <div class="img-produit">
+        <img src="image_projet/IMG-20260317-WA0012.jpg"alt="mon image"style="width:20000px;height:200px">
+        <span class="badge-img bg-b">Toutes saisons</span>
+      </div>
+      <div class="infos-produit">
+        <div class="sous-cat-produit">HOUSSES DE VOLANT   </div>
+        <div class="nom-produit">Housse de Volant Cuir PU (Couleurs Vives)</div>
+        <div class="desc-produit">Housse de volant en simili-cuir PU disponible en plusieurs couleurs vives : rouge, bleu, vert, jaune, orange, noir. Diamètre universel 37-38 cm. Coutures contrastées décoratives. Facile à installer soi-même. Protège le volant d'origine contre l'usure et la chaleur solaire intense au Cameroun.</div>
+        <div class="pied-produit">
+          <div class="prix-produit">3 500  <small>FCFA</small></div>
+          <a href="authentification.php" class="lien-commander">Commander →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="carte-produit">
+      <div class="img-produit">
+      <img src="image_projet/IMG-20260317-WA0050.jpg"alt="mon image"style="width:20000px;height:200px">
+        <span class="badge-img bg-o">Promo</span>
+      </div>
+      <div class="infos-produit">
+        <div class="sous-cat-produit">Goodyear</div>
+        <div class="nom-produit">Coussin Siège Massant à Billes</div>
+        <div class="desc-produit">Coussin de siège avec billes de massage en bois naturel. Favorise la circulation sanguine lors des longs trajets. Compatible avec tous types de sièges auto. Fixation par élastiques. Disponible en noir et marron. Très apprécié des chauffeurs de taxi et conducteurs longue distance.</div>
+        <div class="pied-produit">
+          <div class="prix-produit">7 000 <small>FCFA</small></div>
+          <a href="authentification.php" class="lien-commander">Commander →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     BANDEAU PROMOTIONNEL
+════════════════════════════════════════ -->
+<div class="bandeau-promo">
+  <div class="texte-promo">
+    <div class="etiquette-promo">🔥 Offre spéciale</div>
+    <div class="titre-promo">Jusqu'à <span>-30%</span><br/>sur les pneus </div>
+    <p class="desc-promo">Profitez de nos meilleures offres de la saison. Stock limité, commandez avant la rupture !</p>
+  </div>
+  <a href="authentification.php" class="bouton-promo">Voir les offres →</a>
+</div>
+
+<!-- ════════════════════════════════════════
+     AGENCES
+════════════════════════════════════════ -->
+<section class="section" id="section-agences">
+  <div class="entete-section">
+    <div class="titre-section">Nos <span class="accent-o">Agences</span></div>
+    <a href="authentification.php" class="lien-voir-tout">Voir tout →</a>
+  </div>
+  <div class="grille-agences">
+    <div class="carte-agence">
+      <div class="ico-agence">📍</div>
+      <div class="infos-agence">
+        <h4>Agence Centre-Ville</h4>
+        <p>Boulevard Principal, Yaoundé</p>
+        <span class="indicateur-ouvert">Ouvert maintenant</span>
+      </div>
+    </div>
+    <div class="carte-agence">
+      <div class="ico-agence">📍</div>
+      <div class="infos-agence">
+        <h4>Agence Douala</h4>
+        <p>Rue du Commerce, Akwa</p>
+        <span class="indicateur-ouvert">Ouvert maintenant</span>
+      </div>
+    </div>
+    <div class="carte-agence">
+      <div class="ico-agence">📍</div>
+      <div class="infos-agence">
+        <h4>Agence Bafoussam</h4>
+        <p>Carrefour du Marché Central</p>
+        <span class="indicateur-ouvert">Ouvert maintenant</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     PIED DE PAGE
+════════════════════════════════════════ -->
+<footer class="pied-de-page">
+  <div class="grille-pied">
+
+    <div class="bloc-marque-pied">
+      <div class="nom-marque">Magnong<span> Store</span></div>
+      <p>Votre spécialiste pneus &amp; accessoires auto au Cameroun.
+         Disponible dans toutes nos agences à travers le pays.</p>
+    </div>
+
+    <div class="colonne-pied">
+      <h5>Navigation</h5>
+      <a href="accueil.html">Accueil</a>
+      <a href="authentification.php">Catalogue</a>
+      <a href="authentification.php">Nos Agences</a>
+      <a href="authentification.php">Promotions</a>
+    </div>
+
+    <div class="colonne-pied">
+      <h5>Assistance</h5>
+      <a href="contact.html">Contact</a>
+      <a href="authentification.php">FAQ</a>
+      <a href="authentification.php">Mon compte</a>
+    </div>
+
+  </div>
+  <div class="bas-pied">
+    <p>© 2026 <span>Magnong Store</span>. Tous droits réservés.</p>
+    <div class="liens-sociaux">
+      <a class="bouton-social" href="#" title="Facebook">f</a>
+      <a class="bouton-social" href="#" title="LinkedIn">in</a>
+      <a class="bouton-social" href="#" title="Instagram">📷</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
